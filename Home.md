@@ -11,6 +11,6 @@ See [AdvancedAPI usage](wiki/Advanced-API).
 See [Caching](wiki/Caching).
 ***
 ## How to use debugging:
-See [How to debug with the API](wiki/Debugging) or [Advanced Debugging](/wiki/Advanced-Debugging).
+See [How to debug with the API](wiki/Debugging) or [Advanced Debugging](wiki/Advanced-Debugging).
 Or see [Example Log](wiki/Example-Debug-Log).
 
