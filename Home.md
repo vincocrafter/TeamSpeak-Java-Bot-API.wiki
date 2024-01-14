@@ -2,7 +2,7 @@
 
 
 ## Getting Started:
-See [How to start with the API](https://github.com/vincocrafter/TeamSpeak-Java-Bot-API/wiki/Advanced-API).
+See [How to start with the API](wiki/Getting-Started).
 
 ***
 ## Getting advanced Information:
