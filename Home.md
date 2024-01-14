@@ -3,13 +3,14 @@
 
 ## Getting Started:
 See [How to start with the API](wiki/Getting-Started).
-
 ***
 ## Getting advanced Information:
 See [AdvancedAPI usage](wiki/Advanced-API).
-
+***
+## Using Caching
+See [Caching](wiki/Caching).
 ***
 ## How to use debugging:
-See [How to debug with the API](Documents/Debugging.md) or [Advanced Debugging](Documents/AdvancedDebugging.md).\
-Or see [Example Log](Documents/ExampleDebugLog.md).
+See [How to debug with the API](wiki/Debugging) or [Advanced Debugging](wiki/AdvancedDebugging).
+Or see [Example Log](wiki/ExampleDebugLog.md).
 
