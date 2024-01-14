@@ -6,7 +6,7 @@ See [How to start with the API](wiki/Getting-Started).
 
 ***
 ## Getting advanced Information:
-See [AdvancedAPI usage](Documents/AdvancedAPI.md).
+See [AdvancedAPI usage](wiki/Advanced-API).
 
 ***
 ## How to use debugging:
