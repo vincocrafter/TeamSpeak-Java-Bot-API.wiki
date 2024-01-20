@@ -27,7 +27,7 @@ public enum CacheType {
 ## Different types of caching
 Examples are from the Ts3BasicAPI, but also include the Ts3SyncAPI because it is a subclass.
 
-Updated means when is the stored data (like a channel or client) updated by
+Updated means when the stored data (like a channel or client) is updated by
 the api itself.
 
 
