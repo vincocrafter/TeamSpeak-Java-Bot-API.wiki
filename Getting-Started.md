@@ -247,7 +247,7 @@ public class OtherExampleEventOld extends TsEventAdapter {
 
     @Override
     public void onClientJoin(ClientJoinEvent e) {
-        Ts3SyncAPI api = QueryTestBot.query.getSyncAPI();
+        Ts3SyncAPI api = e.getSyncAPI();
 
         // "normal" Method of getting a Client
         ClientInfo client = api.getClient(e.getClientID());
