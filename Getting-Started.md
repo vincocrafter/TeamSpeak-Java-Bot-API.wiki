@@ -287,7 +287,7 @@ easier to start with.
 
 The `Ts3SyncAPI` Class extends from the `Ts3BasicAPI` Class, because of this every method in the `Ts3SyncAPI`
 will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` Class is only an extension with some special Methods
-shown in [AdvancedAPI usage](wiki/Advanced-API).
+shown in [AdvancedAPI usage](Advanced-API).
 
 ## List of things you should only touch if you know what you are doing
 - Ts3ServerQuery.debug()
