@@ -125,4 +125,4 @@ getVirtualServerInfo** and because of the repeated use of these Basic Methods.
 - KALT = **K**eep**Al**ive**T**hread 
 - QURT = **Qu**ery**R**eader**T**hread 
 - EVMA = **Ev**ent**Ma**nager
-- ASYN = *Asyn*chronous
+- ASYN = **Asyn**chronous
