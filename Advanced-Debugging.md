@@ -6,8 +6,8 @@ You want to debug your own Code without using `System.println()`?
 For your own debugging you should add `DebugOutputType.GENERAL` using
 `QueryConfig#addDebugItem(DebugOutputType.GENERAL)` to the list of Actions the API should debug.
 Otherwise nothing you debug with this DebugType is debugged and/or logged.
-Be aware that you should not use any other DebugType for your own debugging because then
-you get the query debugs its own debug messages and your own one, `DebugOutputType.GENERAL` is not used
+Be aware that you should not use any other DebugType for your own debugging, because
+the query debugs its own debug messages and your messages, `DebugOutputType.GENERAL` is not used
 by the API itself, so it is the best choice.
 
 ## 2. Debug:
