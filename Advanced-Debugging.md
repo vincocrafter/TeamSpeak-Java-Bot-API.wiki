@@ -11,7 +11,7 @@ you get the query debugs its own debug messages and your own one, `DebugOutputTy
 by the API itself, so it is the best choice.
 
 ## 2. Debug:
-Now you can use anywhere in your code `Ts3ServerQuery#debug(DebugOutputType.QUERYREADER, "")`
+Now you can use anywhere in your code `Ts3ServerQuery#debug(DebugOutputType.GENERAL, "")`
 to debug your personal Information and later on you can remove the `DebugOutputType.GENERAL`
 from your debuglist at any time.
 Note that if you have Filelogging enabled (`DebugType.FILE` or `DebugType.BOTH`) all your debug messages a 
