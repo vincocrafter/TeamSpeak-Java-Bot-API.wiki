@@ -29,7 +29,7 @@ public class QueryTestBot {
 **Note:**
 *Changed the Information of the answer packet of **whoami** and removed personal information.*
 
-# First Debug Log Example
+# 1. Debug Log Example
 **Used DebugTypes:**
 - EVENTMANAGER
 - QUERYREADER
@@ -226,7 +226,7 @@ As you can see, very much information in the log:
 [QURT] [01/04/2023] [16:02:31.486] [QUERY READER] : Added to Errors: error id=0 msg=ok
 ```
 
-# Second Debug Log Example
+# 2. Debug Log Example
 
 Used the same Code, but removed the QueryReader and EventManager Debug.
 
@@ -250,7 +250,7 @@ As you can see, a good readable log:
 [KALT] [01/04/2023] [16:07:13.828] [QUERY WRITER] : Executing Command > (version)
 ```
 
-# Third Debug Log Example
+# 3. Debug Log Example
 
 Used the same Code, but removed the QueryReader and the QueryWriter Debug.
 
@@ -263,7 +263,7 @@ As you can see, a nearly empty log:
 [main] [01/04/2023] [16:12:49.651] [Event Manager] : Registering Event : net.devcube.vinco.testbot.testbot.Events
 ```
 
-# Fourth Debug Log Example
+# 4. Debug Log Example
 
 Used the same Code, but showing only the QueryReader Debug.
 
