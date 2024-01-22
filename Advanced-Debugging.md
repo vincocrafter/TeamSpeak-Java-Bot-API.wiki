@@ -19,4 +19,4 @@ stored in the default querylogs (Logs/).
 
 ## 3. Logging:
 Or you use `Ts3ServerQuery#getLogger().logFile()` to write your debug messages in a
-selected logfile, be aware that for this you `DebugOutputType.GENERAL` should be added in the debuglist.
+selected logfile, be aware that for this `DebugOutputType.GENERAL` do not have to be added in the debuglist.
