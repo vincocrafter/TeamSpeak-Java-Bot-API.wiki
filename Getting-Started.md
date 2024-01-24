@@ -289,7 +289,7 @@ The `Ts3SyncAPI` Class extends from the `Ts3BasicAPI` Class, because of this eve
 will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` Class is only an extension with some special Methods
 shown in [AdvancedAPI usage](Advanced-API).
 
-## List of things you should only touch if you know what you are doing
+## 5. List of things you should only touch if you know what you are doing
 - Ts3ServerQuery.debug()
 - **Anything** in the QueryReader Class (because it sends and receives Packets)
 - **Anything** in the QueryWriter Class
