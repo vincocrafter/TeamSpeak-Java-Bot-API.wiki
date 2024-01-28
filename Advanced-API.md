@@ -170,7 +170,7 @@ Instead of:
 ```java
 public class Test {
     
-    public static void main(String[] args) {
+    public static void test() {
         List<ClientInfo> commanderClients = syncAPI.getClients().stream().filter(client -> client.isChannelCommander()).toList();
 
         for (ClientInfo clients : commanderClients) {
@@ -183,7 +183,7 @@ Use:
 ```java
 public class Test {
     
-    public static void main(String[] args) {
+    public static void test() {
         List<ClientInfo> commanderClients = syncAPI.getClients().stream().filter(client -> client.isChannelCommander()).toList();
         syncAPI.addClientsToServerGroup(0, commanderClients); //Adds every Client at once the ServerGroup
     }
