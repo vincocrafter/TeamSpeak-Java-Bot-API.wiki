@@ -64,7 +64,7 @@ Stores information about the databaseclients and the databaseclientslist.
 
 **Methods**: `getDataBaseClientInfo()`, `getDatabaseClients()`
 
-**Updated**: ClientJoinEvent
+**Updated**: ClientJoinEvent, ClientLeaveEvent if Client Caching is enabled
 
 
 ### 5. PERMISSION
