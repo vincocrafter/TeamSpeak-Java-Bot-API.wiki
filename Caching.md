@@ -60,7 +60,7 @@ to get updated information or update it by yourself.
 
 
 ### 4. DATABASE
-Stores information about the databaseclients and the databaseclientslist.
+Stores information about the databaseclients and the databaseclientlist.
 
 **Methods**: `getDataBaseClientInfo()`, `getDatabaseClients()`
 
