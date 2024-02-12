@@ -24,8 +24,6 @@ The first command is used to get the client list and
 the other one to retrieve the information about all clients at once.
 
 ### B. Channel List
-Same as above for getting clients.
-
 Using `getChannels()` provides less information about every single channel
 than `getChannel()` but will send one command.
 
