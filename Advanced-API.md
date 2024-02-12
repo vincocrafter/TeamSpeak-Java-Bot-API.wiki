@@ -41,8 +41,7 @@ Using `getDataBaseClients()` provides less information about every single DataBa
 than `getDataBaseClientInfo()` but will send one command.
 
 Using `getDataBaseClientsDetailed()` provides the information from
-`getDataBaseClientInfo()` for every single DataBaseClient. It provides
-more information compared to above. But instead will send two commands to the server,
+`getDataBaseClientInfo()` for every single DataBaseClient. But instead will send two commands to the server,
 because the first command is executed to get the database client list and one
 to retrieve the information about all database clients at once.
 
