@@ -76,11 +76,14 @@ Stores information about the permissionslist like permissionid, permissionname o
 to get updated information or update it by yourself (definitely not needed).
 
 ### 6. QUERY
-Stores information about the serverquery.
+Stores information about the Serverquery.
+(Recommended to use because beside the ChannelID and the
+Nickname there is no need for any updated information.)
 
 **Methods**: `getQueryInfo()`
 
-**Updated**: ClientMoveEvent
+**Updated**: ClientMoveEvent (when the Query moves) and 'Ts3BasicAPI#updateQueryName' if
+the Nickname is updated. 
 
 ### 7. VIRTUALSERVER
 Stores information about the virtualserver and his properties.
