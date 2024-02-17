@@ -65,7 +65,7 @@ Which you can find in the `Ts3ServerQuery` class by using `getConfig()`.
 ### A. Using the Old Event System
 To use the Old EventSystem you need a separate class which implements the
 `TsEvent` *(from net.devcube.vinco.teamspeakapi.api.api.event)*.
-First, use you IDEA to create all needed Methods.
+First, use you IDEA to create all needed methods.
 
 **At this point your Code should look like this:**
 
@@ -151,7 +151,7 @@ Now you can replace every "arg0" to a more precise value name.
 
 Second, use these value name
 to get the information provided by the Event in the method.
-Third, use these Event specific Methods and the
+Third, use these Event specific methods and the
 general API (see **3. Using the API**).
 
 At last, you register your separated Class with the `registerEvent` Method
@@ -161,7 +161,7 @@ in the `EventManager`, *(in this Example ExampleEventOld)* and now it is done!
 
 **Solution:** Create a class that extends from the `TsEventAdapter` class
 *(also from net.devcube.vinco.teamspeakapi.api.api.event)*.
-Then you can override the Methods you want to use and place your Code in there or you could
+Then you can override the methods you want to use and place your Code in there or you could
 create a separate class for each event as you like.
 
 **By now Code should look like this:**
@@ -221,8 +221,8 @@ Everything you should use is in `Ts3SyncAPI` class
 by using `getAnsycAPI()` method, both from the `Ts3ServerQuery` class.
 
 You can only use these methods also after connecting to the virtual server.
-There are plenty of methods that require no Arguments. Or Methods which
-need arguments, but you can get these Arguments by using Methods that do not require Arguments. 
+There are plenty of methods that require no Arguments. Or methods which
+need arguments, but you can get these Arguments from Events
 
 Example: use getChannels(), then for each Channel
 use getChannelInfo().
@@ -284,11 +284,11 @@ public class OtherExampleEventOld extends TsEventAdapter {
 [**Q**] Then what is the Ts3BasicAPI Class?
 
 For a better overview you could use the `Ts3BasicAPI` Class *(from net.devcube.vinco.teamspeakapi.api.sync)*.
-This Class only provides Methods with the primitive Data Types and not much method overriding, so it is
+This Class only provides methods with the primitive Data Types and not much method overriding, so it is
 easier to start with.
 
-The `Ts3SyncAPI` Class extends from the `Ts3BasicAPI` Class, because of this every method in the `Ts3SyncAPI`
-will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` Class is only an extension with some special Methods
+The `Ts3SyncAPI` Class extends from the `Ts3BasicAPI` class, because of this every method in the `Ts3SyncAPI`
+will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` class is only an extension with some special methods
 shown in [AdvancedAPI usage](Advanced-API).
 
 ## 4. List of things you should only touch if you know what you are doing
