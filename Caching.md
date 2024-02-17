@@ -78,7 +78,7 @@ to get updated information or update it by yourself (definitely not needed).
 ### 6. QUERY
 Stores information about the Serverquery.
 (Recommended to use because beside the ChannelID and the
-Nickname there is no need for any updated information.)
+Nickname there is no information that needs an update.)
 
 **Methods**: `getQueryInfo()`
 
