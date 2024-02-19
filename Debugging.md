@@ -145,3 +145,4 @@ getVirtualServerInfo** and because of the repeated use of these Basic Methods.
 - QURT = **Qu**ery**R**eader**T**hread 
 - EVMA = **Ev**ent**Ma**nager
 - ASYN = **Asyn**chronous
+- CHMA = **Ch**ache**Ma**nager
