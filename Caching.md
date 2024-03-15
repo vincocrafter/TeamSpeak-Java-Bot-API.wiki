@@ -88,7 +88,7 @@ the Nickname is updated.
 ### 7. VIRTUALSERVER
 Stores information about the virtualserver and his properties.
 
-**Methods**: `getServerInfo()`
+**Methods**: `getServerInfo()` and `getVirtualServers()` 
 
 **Updated**: ServerEditedEvent
 
