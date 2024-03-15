@@ -55,8 +55,8 @@ Stores information about the servergrouplist and the channelgrouplist.
 
 **Updated**: This is not updated by the api itself, you can turn it off temporary
 to get updated information or update it by yourself.
-(Using the Method `Ts3ServerQuery.getCache().updateServerGroupsCache()` or
-`Ts3ServerQuery.getCache().updateChannelGroupsCache()`.)
+(Using the Method `Ts3ServerQuery#getCache().updateServerGroupsCache()` or
+`Ts3ServerQuery#getCache().updateChannelGroupsCache()`.)
 
 
 ### 4. DATABASE
@@ -64,7 +64,7 @@ Stores information about the databaseclients and the databaseclientlist.
 
 **Methods**: `getDataBaseClientInfo()`, `getDatabaseClients()`
 
-**Updated**: ClientJoinEvent, ClientLeaveEvent (when Client Caching is enabled)
+**Updated**: ClientJoinEvent, ClientLeaveEvent (only if Client Caching is enabled)
 
 
 ### 5. PERMISSION
