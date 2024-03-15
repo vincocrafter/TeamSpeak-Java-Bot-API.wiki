@@ -68,7 +68,8 @@ Stores information about the databaseclients and the databaseclientlist.
 
 
 ### 5. PERMISSION
-Stores information about the permissionslist like permissionid, permissionname or permissiondescription.
+Stores information about the permissionslist like permissionid, permissionname or permissiondescription
+(Recommended to use).
 
 **Methods**: `getPermissionList()`
 
