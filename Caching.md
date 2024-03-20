@@ -63,6 +63,7 @@ to get updated information or update it by yourself.
 
 ### 4. DATABASE
 Stores information about the databaseclients and the databaseclientlist.
+
 **Methods**: `getDataBaseClientInfo()`, `getDatabaseClients()`
 
 **Updated**: ClientJoinEvent, ClientLeaveEvent (only if Client Caching is enabled)
@@ -70,7 +71,9 @@ Stores information about the databaseclients and the databaseclientlist.
 
 ### 5. PERMISSION
 Stores information about the permissionslist like permissionid, permissionname or permissiondescription
+
 **Status**: Recommended
+
 **Methods**: `getPermissionList()`
 
 **Updated**: This is not updated by the api itself, you can turn it off temporary
@@ -80,8 +83,11 @@ to get updated information or update it by yourself (definitely not needed).
 Stores information about the Serverquery.
 (Recommended to use because beside the ChannelID and the
 Nickname there is no information that needs an update.)
+
 **Status**: Recommended
+
 **Methods**: `getQueryInfo()`
+
 **Updated**: ClientMoveEvent (when the Query moves) and 'Ts3BasicAPI#updateQueryName' if
 the Nickname is updated.
 
