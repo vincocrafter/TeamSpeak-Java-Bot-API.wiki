@@ -25,10 +25,13 @@ public enum CacheType {
 }
 ```
 ## Different types of caching
-Examples are from the Ts3BasicAPI, but also include the Ts3SyncAPI because it is a subclass.
+**Methods** are from the Ts3BasicAPI, but also include the Ts3SyncAPI because it is a subclass.
 
-Updated means when the stored data (like a channel or client) is updated by
+**Updated** means when the stored data (like a channel or client) is updated by
 the api itself.
+
+**Status** means how likely the cached Data will be up to date. Recommended means there is no
+disadvantage instead of the normal Method. 
 
 
 ### 1. CLIENTS
@@ -69,12 +72,13 @@ Stores information about the databaseclients and the databaseclientlist.
 
 ### 5. PERMISSION
 Stores information about the permissionslist like permissionid, permissionname or permissiondescription
-(Recommended to use).
 
 **Methods**: `getPermissionList()`
 
 **Updated**: This is not updated by the api itself, you can turn it off temporary
 to get updated information or update it by yourself (definitely not needed).
+
+**Status**: Recommended
 
 ### 6. QUERY
 Stores information about the Serverquery.
@@ -84,7 +88,8 @@ Nickname there is no information that needs an update.)
 **Methods**: `getQueryInfo()`
 
 **Updated**: ClientMoveEvent (when the Query moves) and 'Ts3BasicAPI#updateQueryName' if
-the Nickname is updated. 
+the Nickname is updated.
+**Status**: Recommended
 
 ### 7. VIRTUALSERVER
 Stores information about the virtualserver and his properties.
