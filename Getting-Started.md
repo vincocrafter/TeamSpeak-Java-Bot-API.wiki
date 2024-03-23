@@ -11,7 +11,7 @@ of the class `Ts3ServerQuery`
 *(from net.devcube.vinco.teamspeakapi.query)*.
 
 Then use the `connect` method to connect the query
-with your TeamSpeak Server, by providing the needed
+with your TeamSpeak server, by providing the needed
 information and catching the exceptions.
 
 **Like:**
@@ -43,7 +43,7 @@ If you want to know how to use the API in general, skip to **3. Using the API**.
 ## 2.Event Management
 
 You can register an event using the `EventManager` class, you can
-find it in the `Ts3ServerQuery` Class with the Method `getEventManager`.
+find it in the `Ts3ServerQuery` Class with the method `getEventManager`.
 This class contains all methods used in the Event-System.
 To **register** an event use the `registerEvent` method, or if
 you know what are you doing use the `addTs3Listener` method.
@@ -149,12 +149,12 @@ public class ExampleEventOld implements TsEvent {
 
 Now you can replace every "arg0" to a more precise value name.
 
-Second, use these value name
+Second use these value name
 to get the information provided by the Event in the method.
-Third, use these Event specific methods and the
+Third use these event specific methods and the
 general API (see **3. Using the API**).
 
-At last, you register your separated Class with the `registerEvent` Method
+At last, you register your separated class with the `registerEvent` method
 in the `EventManager`, *(in this Example ExampleEventOld)* and now it is done!
 
 [**Q**] But what is if I don't want to implement all methods in one class?
@@ -183,17 +183,17 @@ public class OtherExampleEventOld extends TsEventAdapter {
 At last, you register your separated Class in the `registerEvent` method
 in the `EventManager`, *(in this Example OtherExampleEventOld)* and now you have it done!
 
-### B. Using the New EventSystem
+### B. Using the New Event System
 It is nearly the same as using the Old Event System.
 
 At first, create a class that extends from the `TsEventAdapter` class
 *(also from net.devcube.vinco.teamspeakapi.api.api.event)*.
 
 But then do not override the given methods, just create a **new** method
-with your favorite **Methode name**.
+with your favourite **Methode name**.
 
 Now, you have to set an `EventHandler`annotation, this is done
-by setting an `@EventHandler`*(also from net.devcube.vinco.teamspeakapi.api.api.event)* before your Method, 
+by setting an `@EventHandler`*(also from net.devcube.vinco.teamspeakapi.api.api.event)* before your method, 
 just like the @Override Annotation.
 To select which event you want to use, just set it as an argument for the method.
 
@@ -210,7 +210,7 @@ public class ExampleEventNew extends TsEventAdapter {
 You can repeat this Process for all Events, just by changing the Argument
 to any **EventClass** *(from net.devcube.vinco.teamspeakapi.api.api.events)*.
 
-At last, register your seperated Class in the `registerEvent`Method
+At last, register your separated Class in the `registerEvent`Method
 in the `EventManager`*(in this Example ExampleEventNew)* and it is finished!
 
 ## 3.Using the API
@@ -221,14 +221,14 @@ Everything you should use is in `Ts3SyncAPI` class
 by using `getAnsycAPI()` method, both from the `Ts3ServerQuery` class.
 
 You can only use these methods also after connecting to the virtual server.
-There are plenty of methods that require no Arguments. Or methods which
-need arguments, but you can get these Arguments from Events
+There are plenty of methods that require no arguments. Or methods which
+need arguments, but you can get these arguments from Events
 
 Example: use getChannels(), then for each Channel
 use getChannelInfo().
 
 Let us assume you want to do something when a user joins, by using
-the JoinEvent in the EventSystem, to do so you have the full access to methods from this Event class.
+the JoinEvent in the EventSystem, to do so you have the full access to methods from this event class.
 With `getClientID()` in the `ClientJoinEvent`-Class you can get the ID of the client, which joined to the server.
 The method `getClient(clientID)` from `Ts3SyncAPI` class, provides all information
 about the client, **note: this getter can be null if the ClientID is invalid**.
@@ -281,13 +281,13 @@ public class OtherExampleEventOld extends TsEventAdapter {
 }
 ```
 ### B. Ts3BasicAPI
-[**Q**] Then what is the Ts3BasicAPI Class?
+[**Q**] Then what is the Ts3BasicAPI class?
 
 For a better overview you could use the `Ts3BasicAPI` Class *(from net.devcube.vinco.teamspeakapi.api.sync)*.
-This Class only provides methods with the primitive Data Types and not much method overriding, so it is
+This class only provides methods with the primitive Data Types and not much method overriding, so it is
 easier to start with.
 
-The `Ts3SyncAPI` Class extends from the `Ts3BasicAPI` class, because of this every method in the `Ts3SyncAPI`
+The `Ts3SyncAPI` class extends from the `Ts3BasicAPI` class, because of this every method in the `Ts3SyncAPI`
 will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` class is only an extension with methods containing different arguments for the same method.
 Or reduced the amount of arguments because they are often not needed.
 
