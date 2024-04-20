@@ -1,9 +1,8 @@
 # Caching
+To boost API performance, frequently accessed data is stored using the QueryConfig class within the Ts3ServerQuery.
+This simple step cuts down on repetitive data fetching, making operations more efficient.
 
-Store often used information temporary to improve the performance of the API.
-
-This works simple by using the `QueryConfig` Class with the getter
-in the `Ts3ServerQuery` Class.
+This is achieved simply by utilizing the `QueryConfig` class along with its getter method within the `Ts3ServerQuery` class.
 
 By adding `Enums` with in the `addCacheItem` Method to
 the cache list you can exactly choose what type of objects retrieved
