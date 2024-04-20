@@ -1,5 +1,5 @@
 # Getting Started
-You want to use the API, but have no idea of how to start.
+If you're new to using the API and don't know where to begin, this guide will help you get started
 
 *(If you are lazy just search for [Q])*
 
@@ -22,7 +22,7 @@ public class Test {
     public static void main(String[] args) {
         Ts3ServerQuery query = new Ts3ServerQuery();
         try {
-            query.connect("hostname", 10011, "Username", "Passwort", 1, "Ts³-Bot", 1);
+            query.connect("hostname", 10011, "Username", "Password", 1, "Ts³-Bot", 1);
         } catch (IOException | QueryLoginException e) {
             e.printStackTrace();
         }
@@ -36,7 +36,7 @@ To **stop** the **API** (*Query*), just use the `stopQuery()` method.
 
 [**Q**] But how to use it for automation on TeamSpeak?
 
-[**A**] **Solution**: Use the Event-Management system to execute code, when events are triggered.
+[**A**] **Solution**: Use the Event-Management-System to execute code, when events are triggered.
 
 If you want to know how to use the API in general, skip to **3. Using the API**.  
 
@@ -190,7 +190,7 @@ At first, create a class that extends from the `TsEventAdapter` class
 *(also from net.devcube.vinco.teamspeakapi.api.api.event)*.
 
 But then do not override the given methods, just create a **new** method
-with your favourite **Methode name**.
+with your favourite **Method name**.
 
 Now, you have to set an `EventHandler`annotation, this is done
 by setting an `@EventHandler`*(also from net.devcube.vinco.teamspeakapi.api.api.event)* before your method, 
@@ -217,8 +217,8 @@ in the `EventManager`*(in this Example ExampleEventNew)* and it is finished!
 ### A. Ts3SyncAPI
 Everything you should use is in `Ts3SyncAPI` class 
 *(from net.devcube.vinco.teamspeakapi.api.sync)* by using the
-`getSyncAPI()` method, or in the `Ts3AnsycAPI` class *(from net.devcube.vinco.teamspeakapi.api.async)* 
-by using `getAnsycAPI()` method, both from the `Ts3ServerQuery` class.
+`getSyncAPI()` method, or in the `Ts3AsyncAPI` class *(from net.devcube.vinco.teamspeakapi.api.async)* 
+by using `getAsycAPI()` method, both from the `Ts3ServerQuery` class.
 
 You can only use these methods also after connecting to the virtual server.
 There are plenty of methods that require no arguments. Or methods which
@@ -264,7 +264,7 @@ public class OtherExampleEventOld extends TsEventAdapter {
         for (int serverGroups : e.getClientServerGroups()) {
             System.out.println("Client " + client.getName() + " has Servergroup: " + serverGroups);
             ServerGroupInfo serverGroup = api.getServerGroupByID(serverGroups);
-            System.out.println("Servergroupname is: " + serverGroup.getName());
+            System.out.println("Servergroup name is: " + serverGroup.getName());
         }
 
         ChannelInfo currentChannel = api.getChannel(e.getTargetChannelID());
