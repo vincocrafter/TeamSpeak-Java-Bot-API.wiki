@@ -1,13 +1,13 @@
 # Using the Advanced API
-Some tricks and tipps to improve the performance of your Code.
+Some tricks and tips to improve the performance of your Code.
 All methods shown are provided the `Ts3SyncAPI` class *(from net.devcube.vinco.teamspeakapi.api.sync)*.
 For simplicity the arguments are not shown, use the help of your
 IDEA or documentation in the code.
 
 ## 1. Getting Lists
 
-Be aware how much or what information you actually need in your case, otherwise
-it needs more time to retrieve unused information.
+Be aware of how much or what information you actually need in your case;
+ otherwise, it will take more time to retrieve unused information.
 
 For reference also see: https://yat.qa/ressourcen/variablen-parameter/
 (Client/Channel-Variables -> ~list,~info)
