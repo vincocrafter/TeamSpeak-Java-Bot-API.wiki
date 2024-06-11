@@ -281,16 +281,16 @@ public class OtherExampleEventOld extends TsEventAdapter {
 }
 ```
 ### B. Ts3BasicAPI
-[**Q**] Then what is the Ts3BasicAPI class?
 
-For a better overview you could use the `Ts3BasicAPI` Class *(from net.devcube.vinco.teamspeakapi.api.sync)*.
-This class only provides methods with the primitive Data Types and not much method overriding, so it is
-easier to start with.
+[**Q**] What is the Ts3BasicAPI class?
 
-The `Ts3SyncAPI` class extends from the `Ts3BasicAPI` class, because of this every method in the `Ts3SyncAPI`
-will use a method from the `Ts3BasicAPI`. The `Ts3SyncAPI` class is only an extension with methods containing different arguments for the same method.
-Or reduced the amount of arguments because they are often not needed.
+The `Ts3BasicAPI` class, found in the package `net.devcube.vinco.teamspeakapi.api.sync`, is designed to provide a simplified interface for interacting with the TeamSpeak API. It offers methods that use only primitive data types and features minimal method overriding, making it an ideal starting point for beginners.
 
+[**Q**] Relationship between Ts3BasicAPI and Ts3SyncAPI
+
+The `Ts3SyncAPI` class extends the `Ts3BasicAPI` class. This means that every method in `Ts3SyncAPI` builds upon the methods provided by `Ts3BasicAPI`. The `Ts3SyncAPI` class primarily serves as an extension, offering methods with different argument lists to cater to various needs. It simplifies the method signatures by reducing the number of arguments, as some are often unnecessary.
+
+By starting with `Ts3BasicAPI`, you can familiarize yourself with the core functionalities before exploring the more advanced capabilities offered by `Ts3SyncAPI`.
 ## 4. List of things you should only touch if you know what you are doing
 - Ts3ServerQuery.debug()
 - **Anything** in the QueryReader Class (because it sends and receives Packets)
