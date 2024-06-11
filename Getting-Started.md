@@ -214,35 +214,93 @@ At last, register your separated Class in the `registerEvent`Method
 in the `EventManager`*(in this Example ExampleEventNew)* and it is finished!
 
 ## 3.Using the API
-### A. Ts3SyncAPI
-Everything you should use is in `Ts3SyncAPI` class 
-*(from net.devcube.vinco.teamspeakapi.api.sync)* by using the
-`getSyncAPI()` method, or in the `Ts3AsyncAPI` class *(from net.devcube.vinco.teamspeakapi.api.async)* 
-by using `getAsycAPI()` method, both from the `Ts3ServerQuery` class.
 
-You can only use these methods also after connecting to the virtual server.
-There are plenty of methods that require no arguments. Or methods which
-need arguments, but you can get these arguments from Events
+To interact with the TeamSpeak API, you primarily use the Ts3SyncAPI and Ts3AsyncAPI classes, both accessible from the Ts3ServerQuery class.
+
+   *  Ts3SyncAPI: Access this synchronous API using the `getSyncAPI()` method from the Ts3ServerQuery class *(net.devcube.vinco.teamspeakapi.api.sync)*.
+   *  Ts3AsyncAPI: Access this asynchronous API using the `getAsyncAPI()` method from the Ts3ServerQuery class *(net.devcube.vinco.teamspeakapi.api.async)*.
+
+#### Important Note
+
+You can only use these methods after successfully connecting to a virtual server.
+
+#### Methods Overview
+
+Both Ts3SyncAPI and Ts3AsyncAPI provide a variety of methods, some requiring arguments and some not. Many methods that do require arguments can obtain these from events.
 
 Example: use getChannels(), then for each Channel
 use getChannelInfo().
 
-Let us assume you want to do something when a user joins, by using
-the JoinEvent in the EventSystem, to do so you have the full access to methods from this event class.
-With `getClientID()` in the `ClientJoinEvent`-Class you can get the ID of the client, which joined to the server.
-The method `getClient(clientID)` from `Ts3SyncAPI` class, provides all information
-about the client, **note: this getter can be null if the ClientID is invalid**.
-To prevent this, just use `getClientInfo(clientID)` from the `Ts3SyncAPI` Class
-and **catch the Exception**, which is called when the client is **null**.
+### A. Ts3SyncAPI
 
-If you want more information about the channel, just use the `getChannelInfo()`
-method.
+Let's assume you want to perform an action when a user joins the server. By using the `ClientJoinEvent` in the EventSystem, you have full access to the methods provided by this event class. Here’s how you can do it:
 
-If you want to poke the client, just use the `pokeClient()` method.
-Or to move the client, use the 'moveClient' method.
+#### Getting Client Information
 
+When a user joins, you can get their client ID using the `getClientID()` method from the `ClientJoinEvent' class. With this client ID, you can retrieve detailed information about the client using the Ts3SyncAPI class.
 
-**By now, your Code could look like this:**
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    // "normal" Method of getting a Client
+    ClientInfo client = api.getClient(e.getClientID());
+}
+```
+Note: The getClient(clientID) method might return null if the client ID is invalid. To handle this safely, use getClientInfo(clientID) and catch any potential exceptions.
+
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    try {
+        // safe Method of getting a Client
+        ClientInfo clientInfo = api.getClientInfo(e.getClientID());
+        // Process client info
+    } catch (UnknownClientInfoException e1) {
+        // Handle the case where the client is null
+    }
+}
+```
+#### Getting Channel Information
+
+To get more information about the channel a client has joined, use the getChannelInfo() method.
+
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    ChannelInfo channelInfo = api.getChannelInfo(e.getTargetChannelID());
+    System.out.println("Client is in Channel " + channelInfo.getChannelID());
+    System.out.println("Channel name is: " + channelInfo.getName());
+}
+```
+#### Interacting with the Client
+
+If you need to interact with the client, such as sending a poke or moving them to a different channel, use the following methods:
+
+* Poke the client: Use the pokeClient() method.
+
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    api.pokeClient(e.getClientID(), "Welcome to the server!");
+}
+```
+
+* Move the client: Use the moveClient() method.
+
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    api.moveClient(e.getClientID(), targetChannelID);
+}
+```
+#### Complete Example
+
+Your code could look like this:
 
 ```java
 public class OtherExampleEventOld extends TsEventAdapter {
@@ -255,31 +313,33 @@ public class OtherExampleEventOld extends TsEventAdapter {
         ClientInfo client = api.getClient(e.getClientID());
 
         try {
-            //save Method of getting a Client
+            // safe Method of getting a Client
             ClientInfo sameClient = api.getClientInfo(e.getClientID());
         } catch (UnknownClientInfoException e1) {
-            //Exception handling if Client is null
+            // Exception handling if Client is null
         }
 
-        for (int serverGroups : e.getClientServerGroups()) {
-            System.out.println("Client " + client.getName() + " has Servergroup: " + serverGroups);
-            ServerGroupInfo serverGroup = api.getServerGroupByID(serverGroups);
+        for (int serverGroupID : e.getClientServerGroups()) {
+            System.out.println("Client " + client.getName() + " has Servergroup: " + serverGroupID);
+            ServerGroupInfo serverGroup = api.getServerGroupByID(serverGroupID);
             System.out.println("Servergroup name is: " + serverGroup.getName());
         }
 
-        ChannelInfo currentChannel = api.getChannel(e.getTargetChannelID());
+        ChannelInfo currentChannel = api.getChannelInfo(e.getTargetChannelID());
         System.out.println("Client is in Channel " + currentChannel.getChannelID());
-        System.out.println("Channelname is: " + currentChannel.getName());
+        System.out.println("Channel name is: " + currentChannel.getName());
 
-        api.pokeClient(client, "Message");
-        api.moveClient(client, 0);
-        api.addClientToServerGroup(10, client);
-        api.removeClientFromServerGroup(10, client);
-        api.kickClientFromChannel(client, "Reason");
-        api.kickClientFromServer(client, "Reason");
+        api.pokeClient(e.getClientID(), "Message");
+        api.moveClient(e.getClientID(), 0);
+        api.addClientToServerGroup(10, e.getClientID());
+        api.removeClientFromServerGroup(10, e.getClientID());
+        api.kickClientFromChannel(e.getClientID(), "Reason");
+        api.kickClientFromServer(e.getClientID(), "Reason");
     }
 }
 ```
+This code demonstrates how to handle a user joining the server, retrieve and display client and channel information, and interact with the client using various methods provided by the Ts3SyncAPI class.
+
 ### B. Ts3BasicAPI
 
 [**Q**] What is the Ts3BasicAPI class?
