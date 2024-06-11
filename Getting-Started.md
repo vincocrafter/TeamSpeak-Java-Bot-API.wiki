@@ -311,7 +311,7 @@ public void onClientJoin(ClientJoinEvent e) {
 public void onClientJoin(ClientJoinEvent e) {
     Ts3SyncAPI api = e.getSyncAPI();
 
-    api.moveClient(e.getClientID(), targetChannelID);
+    api.moveClient(e.getClientID(), e.getTargetChannelID());
 }
 ```
 #### Complete Example
