@@ -270,11 +270,27 @@ To get more information about the channel a client has joined, use the getChanne
 public void onClientJoin(ClientJoinEvent e) {
     Ts3SyncAPI api = e.getSyncAPI();
 
-    ChannelInfo channelInfo = api.getChannelInfo(e.getTargetChannelID());
+    ChannelInfo channelInfo = api.getChannel(e.getTargetChannelID());
     System.out.println("Client is in Channel " + channelInfo.getChannelID());
     System.out.println("Channel name is: " + channelInfo.getName());
 }
 ```
+Note: The getChannel(channelID) method might return null if the channel ID is invalid. To handle this safely, use getChannelInfo(channelID) and catch any potential exceptions.
+
+```java
+public void onClientJoin(ClientJoinEvent e) {
+    Ts3SyncAPI api = e.getSyncAPI();
+
+    try {
+        // Safe method of getting a Channel
+        ChannelInfo channelInfo = api.getChannelInfo(e.getTargetChannelID());
+        // Process channel info
+    } catch (UnknownChannelInfoException e1) {
+        // Handle the case where the channel is null
+    }
+}
+```
+
 #### Interacting with the Client
 
 If you need to interact with the client, such as sending a poke or moving them to a different channel, use the following methods:
