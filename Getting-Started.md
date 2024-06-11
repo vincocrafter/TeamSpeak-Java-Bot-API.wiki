@@ -341,7 +341,7 @@ public class OtherExampleEventOld extends TsEventAdapter {
             System.out.println("Servergroup name is: " + serverGroup.getName());
         }
 
-        ChannelInfo currentChannel = api.getChannelInfo(e.getTargetChannelID());
+        ChannelInfo currentChannel = api.getChannel(e.getTargetChannelID());
         System.out.println("Client is in Channel " + currentChannel.getChannelID());
         System.out.println("Channel name is: " + currentChannel.getName());
 
