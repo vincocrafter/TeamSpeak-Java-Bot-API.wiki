@@ -38,7 +38,7 @@ To **stop** the **API** (*Query*), just use the `stopQuery()` method.
 
 [**A**] **Solution**: Use the Event-Management-System to execute code, when events are triggered.
 
-If you want to know how to use the API in general, skip to [**3. Using the API**](https://github.com/vincocrafter/TeamSpeak-Java-Bot-API/wiki/Getting-Started#3using-the-api).
+If you want to know how to use the API in general, skip to [**3. Using the API**](Getting-Started#3using-the-api).
 
 ## 2.Event Management
 
