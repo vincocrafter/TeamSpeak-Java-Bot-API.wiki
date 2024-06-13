@@ -222,11 +222,11 @@ To interact with the TeamSpeak API, you primarily use the Ts3SyncAPI and Ts3Asyn
 
 #### Important Note
 
-You can only use these methods after successfully connecting to a virtual server.
+You can only use most of these methods after successfully connecting to a virtual server.
 
 #### Methods Overview
 
-Both Ts3SyncAPI and Ts3AsyncAPI provide a variety of methods, some requiring arguments and some not. Many methods that do require arguments can obtain these from events.
+Both Ts3SyncAPI and Ts3AsyncAPI provide a variety of methods, some requiring arguments and some not. Many methods that do require arguments can obtain these from events or from other methods without arguments.
 
 Example: use getChannels(), then for each Channel
 use getChannelInfo().
