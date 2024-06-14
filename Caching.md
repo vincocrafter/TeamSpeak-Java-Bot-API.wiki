@@ -1,6 +1,6 @@
 # Caching
-To boost API performance, frequently accessed data is stored using the QueryConfig class within the Ts3ServerQuery.
-This simple step cuts down on repetitive data fetching, making operations more efficient.
+To enhance API performance, frequently accessed data is stored using the `QueryConfig` class within the `Ts3ServerQuery`.
+This approach reduces repetitive data fetching, making operations more efficient.
 
 This is achieved simply by utilizing the `QueryConfig` class along with its getter method within the `Ts3ServerQuery` class.
 
@@ -12,8 +12,7 @@ If enabled the query will collect the specified information when connecting
 to the Teamspeakserver (`selectVirtualServer` Method), be aware of this because it
 could increase the time needed to connect to a server.
 
-Methods returning cached objects are in the `Ts3BasicAPI` (and because of this also in the Ts3SyncAPI)
-(*only methods which give an return value starting with "get"*).
+Methods that return cached objects are in the Ts3BasicAPI (and consequently in the Ts3SyncAPI), specifically methods with return values starting with "get".
 
 
 **CacheType Enum** (List of Enums to choose from)**:**
@@ -87,7 +86,7 @@ Nickname there is no information that needs an update.)
 
 **Methods**: `getQueryInfo()`
 
-**Updated**: ClientMoveEvent (when the Query moves) and 'Ts3BasicAPI#updateQueryName' if
+**Updated**: ClientMoveEvent (when the Query moves) and 'Ts3BasicAPI#updateQueryName()' if
 the Nickname is updated.
 
 
