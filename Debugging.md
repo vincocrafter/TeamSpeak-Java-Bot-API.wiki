@@ -48,19 +48,32 @@ public enum DebugOutputType {
 *(Specifying which Actions done by the API you want to be logged)*
 
 ```java
-// To select Everything to be debugged, instead of the different selected Types
+// To select everything to be debugged
 query.getConfig().addDebugItem(DebugOutputType.EVERYTHING);
 
-query.getConfig().addDebugItem(DebugOutputType.GENERAL); // General Information
+// General information
+query.getConfig().addDebugItem(DebugOutputType.GENERAL);
+
+// Shows which EventListener was added/removed or which Event was called
 query.getConfig().addDebugItem(DebugOutputType.EVENTMANAGER);
-//Shows only which EventListener was added/removed or Event was called
-query.getConfig().addDebugItem(DebugOutputType.KEEPALIVETHREAD); // Information about the KeepAliveThread
-query.getConfig().addDebugItem(DebugOutputType.QUERY); //Query in general
-query.getConfig().addDebugItem(DebugOutputType.QUERYREADER); // Query reading incoming Packets and incoming Events
+
+// Information about the KeepAliveThread
+query.getConfig().addDebugItem(DebugOutputType.KEEPALIVETHREAD);
+
+// General query information
+query.getConfig().addDebugItem(DebugOutputType.QUERY);
+
+// Query reading incoming packets and events
+query.getConfig().addDebugItem(DebugOutputType.QUERYREADER);
+
+// Query queue management for packets
 query.getConfig().addDebugItem(DebugOutputType.QUERYREADERQUEUE);
-// Query Queue management for Packets | more precise than QUERYREADER for seeing how Packets are handled, but no debug for Events included
-query.getConfig().addDebugItem(DebugOutputType.QUERYWRITER); // Query outputs, executed Commands
-query.getConfig().addDebugItem(DebugOutputType.CACHEMANAGER); // Actions done by the cache manager which handles storing data
+
+// Query outputs and executed commands
+query.getConfig().addDebugItem(DebugOutputType.QUERYWRITER);
+
+// Actions done by the cache manager
+query.getConfig().addDebugItem(DebugOutputType.CACHEMANAGER);
 ```
 
 **Select which Type of Event related debug you want to see in your Debug-Log:**
@@ -84,17 +97,23 @@ query.getConfig().addDebugItem(DebugOutputType.E_TEXT_MESSAGE);
 ```
 **Select which Type of Display you want for your Debug-Log:**
 ```java
-// Select, if the debugging should be written in the Console or in a File
-query.getConfig().setDebugType(DebugType.BOTH); // Debugs in File and Console
-query.getConfig().setDebugType(DebugType.CONSOLE); //Debugs only in Console | is the default Setting
-query.getConfig().setDebugType(DebugType.FILE); //Debugs only in a File | Location is /Logs/<YYYY.MM.dd>.txt
+// Debugs in both file and console
+query.getConfig().setDebugType(DebugType.BOTH);
+
+// Debugs only in console (default setting)
+query.getConfig().setDebugType(DebugType.CONSOLE);
+
+// Debugs only in a file (location: /Logs/<YYYY.MM.dd>.txt)
+query.getConfig().setDebugType(DebugType.FILE);
 ```
 
 **Select more Information in your Debug-Log:**
 ```java
-// Settings for the Log in general, no difference between Console and File
-query.getConfig().setShowTimeMilliseconds(true); // Logs Milliseconds in Time
-query.getConfig().setShowDate(true); // Logs the current Date
+// Logs milliseconds in time
+query.getConfig().setShowTimeMilliseconds(true);
+
+// Logs the current date
+query.getConfig().setShowDate(true);
 ```
 ## Note:
 
@@ -116,24 +135,28 @@ Refer to the `ExampleDebugLog` file for further details.
 
 ### Defaulformat:
 
+```css
 [THREAD] [TIME] [TYPE OF INFORMATION] : INFORMATION
 
 [THREAD] [HH:mm:ss] [TYPE OF INFORMATION] : INFORMATION
+```
 
 **Example:**
 
+```css
 [main] [14:33:50] [QUERY READER] : Starting listening in QueryReader
+```
 
 ### Most Information:
-
+```css
 [THREAD] [DATE] [TIME] [TYPE OF INFORMATION] : INFORMATION
 
 [THREAD] [DD/MM/YYYY] [HH:mm:ss.SSS] [TYPE OF INFORMATION] : INFORMATION
-
+```
 **Example:**
-
+```css
 [main] [01/04/2023] [14:33:50.800] [QUERY READER] : Starting listening in QueryReader
-
+```
 ## Shortcodes for Threadnames:
 - main = **Main**thread
 - KALT = **K**eep**Al**ive**T**hread 
