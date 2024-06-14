@@ -9,8 +9,8 @@ IDEA or documentation in the code.
 Be aware of how much or what information you actually need in your case;
  otherwise, it will take more time to retrieve unused information.
 
-For reference also see: https://yat.qa/ressourcen/variablen-parameter/
-(Client/Channel-Variables -> ~list,~info)
+For reference see: [YaTQA Variables and Parameters](https://yat.qa/ressourcen/variablen-parameter/) (Client/Channel-Variables -> ~list, ~info).
+
 ### A. Client List
 Using `getOnlineClients()` or `getClients()` provides
 the information from the list of clients and contains less information 
