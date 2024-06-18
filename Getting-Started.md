@@ -20,12 +20,16 @@ information and catching the exceptions.
 public class Test {
     
     public static void main(String[] args) {
+        // Create a new instance of the Ts3ServerQuery class
         Ts3ServerQuery query = new Ts3ServerQuery();
         try {
+            // Connect to the TS3 server using specified hostname, port, username, password, and bot information
             query.connect("hostname", 10011, "Username", "Password", 1, "Ts³-Bot", 1);
         } catch (IOException | QueryLoginException e) {
+            // Print stack trace if there is an issue with the connection or login
             e.printStackTrace();
         }
+        // Stop the query after execution
         query.stopQuery();
     }
 }
@@ -197,14 +201,29 @@ by setting an `@EventHandler`*(also from net.devcube.vinco.teamspeakapi.api.api.
 just like the @Override Annotation.
 To select which event you want to use, just set it as an argument for the method.
 
-**Then your Code should look like this:**
+**Then your Code could look like this:**
 ```java
 public class ExampleEventNew extends TsEventAdapter {
 
 	@EventHandler
-	public void testClientJoin(ClientJoinEvent event) {
+	public void onClientJoin(ClientJoinEvent e) {
 		
 	}
+	
+	@EventHandler
+	public void onClientLeave(ClientLeaveEvent e) {
+		
+	}
+}
+```
+```java
+public class ExampleEventNewText extends TsEventAdapter {
+	
+	@EventHandler
+	public void onTextMessage(TextMessageEvent e) {
+		// Seperate class for handeling Text Messages
+	}
+	
 }
 ```
 You can repeat this Process for all Events, just by changing the Argument
@@ -212,6 +231,42 @@ to any **EventClass** *(from net.devcube.vinco.teamspeakapi.api.api.events)*.
 
 At last, register your separated Class in the `registerEvent`Method
 in the `EventManager`*(in this Example ExampleEventNew)* and it is finished!
+
+**Like:**
+```java
+public class Test {
+    
+    public static void main(String[] args) {
+        Ts3ServerQuery query = new Ts3ServerQuery();
+        try {
+            query.connect("hostname", 10011, "Username", "Password", 1, "Ts³-Bot", 1);
+        } catch (IOException | QueryLoginException e) {
+            e.printStackTrace();
+        }
+        // Add a listener to handle TS3 events
+        query.getEventManager().addTs3Listener(new TsEventAdapter() {
+        	
+        	@Override
+        	public void onChannelCreate(ChannelCreateEvent e) {
+        		// Handle channel creation here
+        	}
+        	
+	});
+        
+        try {
+             query.getEventManager().registerEvent(new ExampleEventNew()); //handle client join and leave event
+	     query.getEventManager().registerEvent(new ExampleEventNewText());  //handle text message event
+	} catch (UnknownEventException e1) {
+	     // handle if one of the events is null
+	     e1.printStackTrace();
+	}
+        
+        // Stop the query after execution
+        // Remove this line if you want to manually stop the query later at any point
+        query.stopQuery();
+    }
+}
+```
 
 ## 3.Using the API
 
