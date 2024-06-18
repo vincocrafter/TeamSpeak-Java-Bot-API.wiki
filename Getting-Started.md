@@ -246,7 +246,7 @@ public class Test {
         // Add a listener to handle TS3 events
         query.getEventManager().addTs3Listener(new TsEventAdapter() {
         	
-        	@Override
+        	@EventHandler
         	public void onChannelCreate(ChannelCreateEvent e) {
         		// Handle channel creation here
         	}
