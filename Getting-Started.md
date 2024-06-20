@@ -34,6 +34,33 @@ public class Test {
     }
 }
 ```
+**Or:**
+```java
+public class Test {
+    
+    public static void main(String[] args) {
+        // Create a new instance of the Ts3ServerQuery class
+        Ts3ServerQuery query = new Ts3ServerQuery();
+        try {
+            // Connect to the TS3 server using specified hostname, port
+            query.connect("hostname", 10011); 
+            // Login using specified username, password
+            query.getSyncAPI().login("username", "Password");
+            // Select virtual server using specified virtual server id and queryname
+            query.getSyncAPI().connectTeamSpeakQuery(1, "Ts³-Bot");
+            // Register all events to notify the query api
+            query.getSyncAPI().registerAllEvents();
+            // Moves query client to specified channel id
+            query.getSyncAPI().goToChannel(1);
+        } catch (IOException | QueryLoginException e) {
+            // Print stack trace if there is an issue with the connection or login
+            e.printStackTrace();
+        }
+        // Stop the query after execution
+        query.stopQuery();
+    }
+}
+```
 To **stop** the **API** (*Query*), just use the `stopQuery()` method.
 
 **Now you have successfully started and stopped the API.**
