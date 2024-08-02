@@ -5,7 +5,7 @@ If you're new to using the API and don't know where to begin, this guide will he
 
 **Here is your introduction**
 
-## 1.Starting the API
+## 1. Starting the API
 To start and use the API, you have to create an instance
 of the class `Ts3ServerQuery`
 *(from net.devcube.vinco.teamspeakapi.query)*.
@@ -71,7 +71,7 @@ To **stop** the **API** (*Query*), just use the `stopQuery()` method.
 
 If you want to know how to use the API in general, skip to [**3.Using the API**](Getting-Started#3using-the-api).
 
-## 2.Event Management
+## 2. Event Management
 
 You can register an event using the `EventManager` class, you can
 find it in the `Ts3ServerQuery` Class with the method `getEventManager`.
@@ -103,78 +103,65 @@ First, use you IDEA to create all needed methods.
 ```java
 public class ExampleEventOld implements TsEvent {
 
-	@Override
-	public void onChannelCreate(ChannelCreateEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onChannelCreate(ChannelCreateEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onChannelDeleted(ChannelDeletedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onChannelDeleted(ChannelDeletedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onChannelDescriptionChanged(ChannelDescriptionEditedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onChannelDescriptionChanged(ChannelDescriptionEditedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onChannelEdit(ChannelEditedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onChannelEdit(ChannelEditedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onChannelPasswordChanged(ChannelPasswordChangedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onChannelPasswordChanged(ChannelPasswordChangedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onClientJoin(ClientJoinEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onClientJoin(ClientJoinEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onClientLeave(ClientLeaveEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onClientLeave(ClientLeaveEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onClientMove(ClientMoveEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onClientMove(ClientMoveEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onPrivilegeKeyUsed(PrivilegeKeyUsedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onPrivilegeKeyUsed(PrivilegeKeyUsedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onServerEdit(ServerEditedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onServerEdit(ServerEditedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onTextMessage(TextMessageEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void onTextMessage(TextMessageEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 
-	@Override
-	public void onChannelMoved(ChannelMovedEvent arg0) {
-		// TODO Auto-generated method stub
-		
-	}
-
+    @Override
+    public void onChannelMoved(ChannelMovedEvent arg0) {
+        // TODO Auto-generated method stub
+    }
 }
 ```
 
@@ -199,15 +186,15 @@ create a separate class for each event as you like.
 ```java
 public class OtherExampleEventOld extends TsEventAdapter {
 
-	@Override
-	public void onClientJoin(ClientJoinEvent e) {
-		
-	}
-	
-	@Override
-	public void onClientLeave(ClientLeaveEvent e) {
-		
-	}
+    @Override
+    public void onClientJoin(ClientJoinEvent e) {
+        // Handle client join event here
+    }
+
+    @Override
+    public void onClientLeave(ClientLeaveEvent e) {
+        // Handle client leave event here
+    }
 }
 ```
 
@@ -232,25 +219,30 @@ To select which event you want to use, just set it as an argument for the method
 ```java
 public class ExampleEventNew extends TsEventAdapter {
 
-	@EventHandler
-	public void onClientJoin(ClientJoinEvent e) {
-		
-	}
-	
-	@EventHandler
-	public void onClientLeave(ClientLeaveEvent e) {
-		
-	}
+    @EventHandler
+    public void onClientJoin(ClientJoinEvent e) {
+        // Handle client join event here
+    }
+
+    @EventHandler
+    public void onClientLeave(ClientLeaveEvent e) {
+        // Handle client leave event here
+    }
 }
 ```
 ```java
-public class ExampleEventNewText extends TsEventAdapter {
-	
-	@EventHandler
-	public void onTextMessage(TextMessageEvent e) {
-		// Seperate class for handeling Text Messages
-	}
-	
+public class ExampleEventNewChannel extends TsEventAdapter {
+    
+    @EventHandler
+    public void onChannelCreate(ChannelCreateEvent e) {
+        // Separate class for handling channel creation
+    }
+    
+    @EventHandler
+    public void specialChannelMovedEvent(ChannelMovedEvent e) {
+        // Custom method name
+        // Separate class for handling channel movement
+    }
 }
 ```
 You can repeat this Process for all Events, just by changing the Argument
@@ -262,7 +254,7 @@ in the `EventManager`*(in this Example ExampleEventNew)* and it is finished!
 **Like:**
 ```java
 public class Test {
-    
+
     public static void main(String[] args) {
         Ts3ServerQuery query = new Ts3ServerQuery();
         try {
@@ -270,24 +262,25 @@ public class Test {
         } catch (IOException | QueryLoginException e) {
             e.printStackTrace();
         }
+
         // Add a listener to handle TS3 events
         query.getEventManager().addTs3Listener(new TsEventAdapter() {
-        	
-        	@EventHandler
-        	public void onChannelCreate(ChannelCreateEvent e) {
-        		// Handle channel creation here
-        	}
-        	
-	});
-        
+
+            @EventHandler
+            public void onTextMessage(TextMessageEvent e) {
+                // Handle text messages here
+            }
+
+        });
+
         try {
-             query.getEventManager().registerEvent(new ExampleEventNew()); //handle client join and leave event
-	     query.getEventManager().registerEvent(new ExampleEventNewText());  //handle text message event
-	} catch (UnknownEventException e1) {
-	     // handle if one of the events is null
-	     e1.printStackTrace();
-	}
-        
+            query.getEventManager().registerEvent(new ExampleEventNew()); // handle client join and leave event
+            query.getEventManager().registerEvent(new ExampleEventNewChannel()); // handle text message event
+        } catch (UnknownEventException e1) {
+            // Handle if one of the events is null
+            e1.printStackTrace();
+        }
+
         // Stop the query after execution
         // Remove this line if you want to manually stop the query later at any point
         query.stopQuery();
@@ -295,7 +288,7 @@ public class Test {
 }
 ```
 
-## 3.Using the API
+## 3. Using the API
 
 To interact with the TeamSpeak API, you primarily use the Ts3SyncAPI and Ts3AsyncAPI classes, both accessible from the Ts3ServerQuery class.
 
@@ -450,7 +443,7 @@ The `Ts3SyncAPI` class extends the `Ts3BasicAPI` class. This means that every me
 
 By starting with `Ts3BasicAPI`, you can familiarize yourself with the core functionalities before exploring the more advanced capabilities offered by `Ts3SyncAPI`.
 ## 4. List of things you should only touch if you know what you are doing
-- Ts3ServerQuery.debug()
+- Logger#debug(), Logger#log(), Logger#logFile()
 - **Anything** in the QueryReader Class (because it sends and receives Packets)
 - **Anything** in the QueryWriter Class
 - **Anything** in the KeepAliveThread Class (because it keeps the Query connected)
